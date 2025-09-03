@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js">
+<style>
+  /* Navbar */
+  .navbar-nav .nav-link { position: relative; transition: color 0.3s; }
+  .navbar-nav .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; display: block; margin-top: 5px; right: 0; background: #00b4d8; transition: width 0.3s ease, right 0.3s ease; }
+  .navbar-nav .nav-link:hover::after { width: 100%; left: 0; }
+  .navbar-nav .nav-link:hover { color: #00b4d8 !important; }
+
+  /* Hero Section */
+  #home {
+    background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+    color: white;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    position: relative;
+  }
+  #home::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+  #home .content { position: relative; z-index: 1; }
+  #home h1 { font-size: 3rem; font-weight: 700; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+  #home h3 { font-size: 1.5rem; margin-top: 15px; color: #00b4d8; font-weight: 500; }
+
+  /* About */
+  #about { padding: 80px 0; }
+  #about h2 { font-weight: 700; margin-bottom: 20px; position: relative; }
+  #about h2::after { content: ''; width: 60px; height: 3px; background: #00b4d8; position: absolute; left: 0; bottom: -10px; border-radius: 3px; }
+  #about p { font-size: 1.1rem; line-height: 1.8; color: #333; }
+
+  /* Skills */
+  #skills { padding: 80px 0; background: #f9f9f9; }
+  .skill-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .skill-card:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  #skills h2 { font-weight: 700; margin-bottom: 40px; text-align: center; position: relative; }
+  #skills h2::after { content: ''; width: 60px; height: 3px; background: #00b4d8; position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; border-radius: 3px; }
+  .progress { height: 20px; border-radius: 10px; }
+
+  /* Journey */
+  #journey { padding: 80px 0; }
+  #journey h2 { font-weight: 700; margin-bottom: 40px; text-align: center; position: relative; }
+  #journey h2::after { content: ''; width: 60px; height: 3px; background: #00b4d8; position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; border-radius: 3px; }
+  .journey-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .journey-card:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+  /* Contact */
+  #contact { padding: 80px 0; background: #f9f9f9; }
+  #contact h2 { font-weight: 700; margin-bottom: 40px; text-align: center; position: relative; }
+  #contact h2::after { content: ''; width: 60px; height: 3px; background: #00b4d8; position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; border-radius: 3px; }
+  #contact .form-control { border-radius: 10px; transition: 0.3s; }
+  #contact .form-control:focus { border-color: #00b4d8; box-shadow: 0 0 10px rgba(0,180,216,0.3); }
+  #contact button { border-radius: 10px; font-weight: 600; transition: 0.3s; }
+  #contact button:hover { background-color: #007bb5; transform: scale(1.03); }
+  #contact .card { border-radius: 15px; }
+
+  /* Footer */
+  footer { background: #0d1b2a; color: white; padding: 20px 0; text-align: center; }
+  footer .social-icons a { color: white; margin: 0 10px; font-size: 20px; transition: 0.3s; }
+  footer .social-icons a:hover { color: #00b4d8; transform: scale(1.2); }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">My Portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home">
+  <div class="content">
+    <h1>Hello, I'm <span style="color:#00b4d8;">Aditi</span></h1>
+    <h3><span class="typed-text"></span></h3>
+    <a href="#contact" class="btn btn-info mt-3">Get in Touch</a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="container">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" class="img-fluid rounded shadow" alt="Profile">
+    </div>
+    <div class="col-md-6">
+      <h2>About Me</h2>
+      <p>I am a passionate learner focusing on <strong>Core Java</strong> and <strong>Software Testing</strong>.  
+      My goal is to build strong programming logic, improve testing skills, and grow into a professional IT career.  
+      Currently, I am learning step by step and practicing daily to improve my coding and testing expertise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <h2>My Skills</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card skill-card p-4 text-center">
+          <i class="fa-brands fa-java fa-3x text-info mb-3"></i>
+          <h5>Core Java</h5>
+          <div class="progress">
+            <div class="progress-bar bg-info" style="width:75%">75%</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card skill-card p-4 text-center">
+          <i class="fa-solid fa-bug fa-3x text-info mb-3"></i>
+          <h5>Manual Testing</h5>
+          <div class="progress">
+            <div class="progress-bar bg-success" style="width:70%">70%</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card skill-card p-4 text-center">
+          <i class="fa-brands fa-jira fa-3x text-info mb-3"></i>
+          <h5>Jira</h5>
+          <div class="progress">
+            <div class="progress-bar bg-warning" style="width:60%">60%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Journey -->
+<section id="journey">
+  <div class="container">
+    <h2>My Learning Journey</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card journey-card p-4 shadow-sm">
+          <h5>Step 1: Core Java Basics</h5>
+          <p>Started learning Java fundamentals, setup environment, and wrote first programs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card journey-card p-4 shadow-sm">
+          <h5>Step 2: Control Statements & Loops</h5>
+          <p>Practiced conditional statements, loops, and solved small logic problems.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card journey-card p-4 shadow-sm">
+          <h5>Step 3: OOP & Testing</h5>
+          <p>Exploring OOP principles and understanding Manual Testing with tools like Jira.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-3 p-4">
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold">Your Name</label>
+              <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label fw-semibold">Message</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-info w-100">Send Message</button>
+          </form>
+          <div class="text-center mt-4">
+            <p class="mb-2">Or connect with me on</p>
+            <div class="d-flex justify-content-center gap-3">
+              <a href="https://www.linkedin.com/in/aditi-mane-44176034b" target="_blank" class="text-dark fs-4">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="https://github.com/Aditimane2005" target="_blank" class="text-dark fs-4">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center bg-dark text-white py-3">
+  <div class="container">
+    <p class="mb-2">© 2025 Aditi Mane | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/aditi-mane-44176034b" target="_blank"><i class="fab fa-linkedin fs-5 mx-2"></i></a>
+      <a href="https://github.com/Aditimane2005" target="_blank"><i class="fab fa-github fs-5 mx-2"></i></a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+  var typed = new Typed('.typed-text', {
+    strings: ["Core Java Learner", "Aspiring Software Tester", "Future QA Engineer"],
+    typeSpeed: 70,
+    backSpeed: 50,
+    loop: true
+  });
+</script>
+
+</body>
+</html>
